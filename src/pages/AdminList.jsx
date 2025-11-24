@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
+import { formatPrice } from '../utils/formatPrice'
 
 function AdminList() {
   const [games, setGames] = useState([])
@@ -67,7 +68,7 @@ function AdminList() {
               <td>{game.id}</td>
               <td>{game.nome}</td>
               <td>{game.descricao}</td>
-              <td>R$ {game.preco}</td>
+              <td>R$ {formatPrice(game.preco)}</td>
               <td>
                 <div className="table-actions">
                   <button onClick={() => navigate(`/admin/edit/${game.id}`)}>

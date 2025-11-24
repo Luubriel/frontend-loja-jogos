@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import IMask from 'imask'
 import api from '../services/api'
 
 function GameForm() {
   const { id } = useParams()
   const navigate = useNavigate()
   const isEdit = !!id
+  const precoInputRef = useRef(null)
+  const maskRef = useRef(null)
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -22,6 +25,43 @@ function GameForm() {
     }
   }, [id])
 
+  useEffect(() => {
+    if (precoInputRef.current && !maskRef.current) {
+      const valueMaskOptions = {
+        mask: Number,
+        scale: 2,
+        thousandsSeparator: '.',
+        padFractionalZeros: true,
+        normalizeZeros: true,
+        radix: ',',
+        mapToRadix: ['.'],
+        min: 0
+      }
+
+      maskRef.current = IMask(precoInputRef.current, valueMaskOptions)
+
+      maskRef.current.on('accept', () => {
+        setFormData(prev => ({
+          ...prev,
+          preco: maskRef.current.unmaskedValue
+        }))
+      })
+    }
+
+    return () => {
+      if (maskRef.current) {
+        maskRef.current.destroy()
+        maskRef.current = null
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (maskRef.current && formData.preco) {
+      maskRef.current.unmaskedValue = formData.preco
+    }
+  }, [formData.preco])
+
   const loadGame = async () => {
     try {
       const data = await api.getProduto(id)
@@ -32,6 +72,9 @@ function GameForm() {
   }
 
   const handleChange = (e) => {
+    if (e.target.name === 'preco') {
+      return
+    }
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -44,10 +87,15 @@ function GameForm() {
     setLoading(true)
 
     try {
+      const submitData = {
+        ...formData,
+        preco: maskRef.current ? maskRef.current.unmaskedValue : formData.preco
+      }
+
       if (isEdit) {
-        await api.updateProduto(id, formData)
+        await api.updateProduto(id, submitData)
       } else {
-        await api.createProduto(formData)
+        await api.createProduto(submitData)
       }
       navigate('/admin')
     } catch (err) {
@@ -86,14 +134,16 @@ function GameForm() {
       
       <div className="form-group">
         <label>Preço:</label>
-        <input
-          type="text"
-          name="preco"
-          value={formData.preco}
-          onChange={handleChange}
-          placeholder="99.90"
-          required
-        />
+        <div className="input-group">
+          <span className="input-addon">R$</span>
+          <input
+            ref={precoInputRef}
+            type="text"
+            name="preco"
+            placeholder="0,00"
+            required
+          />
+        </div>
       </div>
       
       <div className="form-group">

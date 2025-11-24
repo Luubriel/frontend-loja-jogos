@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
+import { formatPrice } from '../utils/formatPrice'
 
 function Home() {
   const [games, setGames] = useState([])
@@ -42,7 +43,7 @@ function Home() {
             <div className="game-card-content">
               <h3>{game.nome}</h3>
               <p>{game.descricao}</p>
-              <div className="price">R$ {game.preco}</div>
+              <div className="price">R$ {formatPrice(game.preco)}</div>
             </div>
           </div>
         ))}

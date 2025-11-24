@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import api from '../services/api'
+import { formatPrice } from '../utils/formatPrice'
 
 function GameDetail() {
   const { id } = useParams()
@@ -36,7 +37,7 @@ function GameDetail() {
       <h1>{game.nome}</h1>
       <img src={game.url_imagem_capa} alt={game.nome} />
       <p>{game.descricao}</p>
-      <div className="price">R$ {game.preco}</div>
+      <div className="price">R$ {formatPrice(game.preco)}</div>
     </div>
   )
 }
