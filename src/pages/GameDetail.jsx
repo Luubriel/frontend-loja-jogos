@@ -30,7 +30,7 @@ export default function GameDetails() {
           referencia: "251676",
           desenvolvedor: "Aldkor Studio",
           sobre:
-            "Dispatch é uma comédia sobre o ambiente de trabalho de super-heróis onde as suas escolhas importam. Gerencie uma equipe de heróis...",
+            " Dispatch é uma comédia sobre o ambiente de trabalho de super-heróis onde as suas escolhas importam. Gerencie uma equipe de heróis e planeje quem enviar para as emergências, tudo enquanto equilibra a política do escritório, relacionamentos pessoais e sua própria jornada para se tornar um herói.",
         };
 
         // Mescla produto real + novos campos
@@ -114,7 +114,12 @@ export default function GameDetails() {
           </div>
 
           <div className="price-box">
-            <span>R$ {game.preco}</span>
+            <div className="buy-icon">
+
+            </div>
+            <div className="buy-price">
+              R$ {game.preco}
+            </div>
           </div>
 
           <div className="info-box">
@@ -129,6 +134,7 @@ export default function GameDetails() {
             <i className="fab fa-instagram"></i>
             <i className="fas fa-gamepad"></i>
           </div>
+          <div class = "vetor-retangulo"></div>
         </div>
       </div>
     </div>
