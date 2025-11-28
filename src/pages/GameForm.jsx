@@ -1,176 +1,173 @@
-import { useState, useEffect, useRef } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import IMask from 'imask'
-import api from '../services/api'
+import { useState, useEffect } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import api from '../services/api';
+import { FaArrowLeft } from 'react-icons/fa';
 
 function GameForm() {
-  const { id } = useParams()
-  const navigate = useNavigate()
-  const isEdit = !!id
-  const precoInputRef = useRef(null)
-  const maskRef = useRef(null)
+  const navigate = useNavigate();
+  const { id } = useParams();
 
   const [formData, setFormData] = useState({
     nome: '',
-    descricao: '',
     preco: '',
+    descricao: '',
     url_imagem_capa: ''
-  })
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  });
 
-  useEffect(() => {
-    if (isEdit) {
-      loadGame()
-    }
-  }, [id])
+  // 🔥 Função para formatar preço com R$
+  const formatarPreco = (valor) => {
+    if (!valor) return 'R$ 0,00';
 
-  useEffect(() => {
-    if (precoInputRef.current && !maskRef.current) {
-      const valueMaskOptions = {
-        mask: Number,
-        scale: 2,
-        thousandsSeparator: '.',
-        padFractionalZeros: true,
-        normalizeZeros: true,
-        radix: ',',
-        mapToRadix: ['.'],
-        min: 0
-      }
+    // Remove tudo que não for número
+    let apenasNumeros = valor.replace(/\D/g, '');
 
-      maskRef.current = IMask(precoInputRef.current, valueMaskOptions)
+    // Converte centavos
+    let numero = parseFloat(apenasNumeros) / 100;
 
-      maskRef.current.on('accept', () => {
-        setFormData(prev => ({
-          ...prev,
-          preco: maskRef.current.unmaskedValue
-        }))
+    if (isNaN(numero)) return 'R$ 0,00';
+
+    return (
+      'R$ ' +
+      numero.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
       })
-    }
+    );
+  };
 
-    return () => {
-      if (maskRef.current) {
-        maskRef.current.destroy()
-        maskRef.current = null
-      }
-    }
-  }, [])
-
+  // 🔥 Carrega os dados ao editar e aplica máscara
   useEffect(() => {
-    if (maskRef.current && formData.preco) {
-      maskRef.current.unmaskedValue = formData.preco
+    if (id) {
+      api.getProduto(id)
+        .then((data) => {
+          let precoFormatado = formatarPreco(String(data.preco).replace('.', ''));
+          setFormData({
+            nome: data.nome,
+            descricao: data.descricao,
+            url_imagem_capa: data.url_imagem_capa,
+            preco: precoFormatado
+          });
+        })
+        .catch(() => alert("Erro ao carregar jogo."));
     }
-  }, [formData.preco])
+  }, [id]);
 
-  const loadGame = async () => {
-    try {
-      const data = await api.getProduto(id)
-      setFormData(data)
-    } catch (err) {
-      setError(err.message)
-    }
-  }
-
+  // 🔥 Atualiza os campos
   const handleChange = (e) => {
-    if (e.target.name === 'preco') {
-      return
+    const { name, value } = e.target;
+
+    // Formatar preço com R$
+    if (name === "preco") {
+      setFormData({
+        ...formData,
+        preco: formatarPreco(value)
+      });
+      return;
     }
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+      [name]: value
+    });
+  };
 
+  // 🔥 Envia para o backend no formato correto
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError(null)
-    setLoading(true)
+    e.preventDefault();
+
+    // Remove máscara para enviar número limpo
+    const precoNumero = parseFloat(
+      formData.preco
+        .replace('R$', '')
+        .replace(/\s/g, '')
+        .replace('.', '')
+        .replace(',', '.')
+    );
+
+    const dadosCorrigidos = {
+      ...formData,
+      preco: precoNumero.toString()
+    };
 
     try {
-      const submitData = {
-        ...formData,
-        preco: maskRef.current ? maskRef.current.unmaskedValue : formData.preco
+      if (id) {
+        await api.updateProduto(id, dadosCorrigidos);
+      } else {
+        await api.createProduto(dadosCorrigidos);
       }
 
-      if (isEdit) {
-        await api.updateProduto(id, submitData)
-      } else {
-        await api.createProduto(submitData)
-      }
-      navigate('/admin')
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
+      navigate('/admin');
+    } catch (error) {
+      console.error(error);
+      alert("Erro ao salvar o jogo.");
     }
-  }
+  };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{isEdit ? 'Editar Jogo' : 'Adicionar Jogo'}</h2>
-      
-      {error && <div className="error">{error}</div>}
-      
-      <div className="form-group">
-        <label>Nome:</label>
-        <input
-          type="text"
-          name="nome"
-          value={formData.nome}
-          onChange={handleChange}
-          required
-        />
+    <div className="admin-container">
+
+      <div className="form-header">
+        <Link to="/admin" className="back-button">
+          <FaArrowLeft />
+        </Link>
+        <h2>{id ? "Editar Jogo" : "Adicionar Novo Jogo"}</h2>
       </div>
-      
-      <div className="form-group">
-        <label>Descrição:</label>
-        <textarea
-          name="descricao"
-          value={formData.descricao}
-          onChange={handleChange}
-          required
-        />
-      </div>
-      
-      <div className="form-group">
-        <label>Preço:</label>
-        <div className="input-group">
-          <span className="input-addon">R$</span>
+
+      <form onSubmit={handleSubmit}>
+
+        <div className="form-group">
+          <label>Nome do jogo</label>
           <input
-            ref={precoInputRef}
             type="text"
-            name="preco"
-            placeholder="0,00"
+            name="nome"
+            value={formData.nome}
+            onChange={handleChange}
+            className="form-input"
             required
           />
         </div>
-      </div>
-      
-      <div className="form-group">
-        <label>URL da Imagem:</label>
-        <input
-          type="url"
-          name="url_imagem_capa"
-          value={formData.url_imagem_capa}
-          onChange={handleChange}
-          required
-        />
-      </div>
-      
-      <div className="form-actions">
-        <button type="submit" disabled={loading}>
-          {loading ? 'Salvando...' : 'Salvar'}
+
+        <div className="form-group">
+          <label>Preço</label>
+          <input
+            type="text"
+            name="preco"
+            value={formData.preco}
+            onChange={handleChange}
+            className="form-input"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Descrição</label>
+          <textarea
+            name="descricao"
+            value={formData.descricao}
+            onChange={handleChange}
+            className="form-textarea"
+          />
+        </div>
+
+        <div className="form-group">
+          <label>URL da imagem (capa)</label>
+          <input
+            type="text"
+            name="url_imagem_capa"
+            value={formData.url_imagem_capa}
+            onChange={handleChange}
+            className="form-input"
+            placeholder="https://..."
+          />
+        </div>
+
+        <button type="submit" className="btn-add">
+          Salvar
         </button>
-        <button 
-          type="button" 
-          className="secondary"
-          onClick={() => navigate('/admin')}
-        >
-          Cancelar
-        </button>
-      </div>
-    </form>
-  )
+
+      </form>
+    </div>
+  );
 }
 
-export default GameForm
+export default GameForm;

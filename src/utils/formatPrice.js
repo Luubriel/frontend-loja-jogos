@@ -1,12 +1,11 @@
-export const formatPrice = (price) => {
-  const numericPrice = parseFloat(price)
-  
-  if (isNaN(numericPrice)) {
-    return '0,00'
-  }
-  
-  return numericPrice.toLocaleString('pt-BR', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })
-}
+export const formatPrice = (value) => {
+  if (!value) return 'R$ 0,00';
+
+  const onlyNumbers = value.replace(/\D/g, "");
+  const numericValue = Number(onlyNumbers) / 100;
+
+  return numericValue.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+};
