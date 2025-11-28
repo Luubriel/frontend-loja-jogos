@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+.navbar {
+    background-color: #1a0b2e; /* Fundo roxo bem escuro */
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    font-family: 'Poppins', sans-serif;
+    border-bottom: 1px solid #2e1b4e; /* Linha sutil embaixo */
+}
+
+/* --- Lado Esquerdo --- */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.logo-tnx {
+    color: #d633ff; /* Rosa neon */
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.logo-games {
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ccc; /* Cinza claro */
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+/* --- Lado Direito --- */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.login-link {
+    text-decoration: none;
+    color: #9b24cd; /* Roxo característico do link de login */
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.login-link:hover {
+    color: #b03ee0; /* Fica mais claro ao passar o mouse */
+    text-decoration: underline;
+}

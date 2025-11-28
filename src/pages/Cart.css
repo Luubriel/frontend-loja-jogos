@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.cart-container {
+    background-color: #330066;
+    min-height: calc(100vh - 60px); /* Altura total menos a barra de navegação */
+    width: 100%;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    /* Isso impede que a margem do título empurre a caixa para baixo */
+    overflow: hidden; 
+}
+
+.cart-content {
+    width: 100%;
+    max-width: 400px;
+}
+
+.cart-header h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    /* O segredo: tirar a margem do topo para colar na barra */
+    margin-top: 10px; 
+    display: flex;
+    align-items: center;
+}
+
+.badge {
+    background-color: #d633ff;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.cart-item {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #5a2d85;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.item-img {
+    width: 70px;
+    height: 90px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin-right: 15px;
+    background-color: #ccc;
+}
+
+.item-info h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.item-info p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.item-actions {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.qty-btn {
+    background: transparent;
+    border: 1px solid #7D4C9A;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-value {
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.item-price-col {
+    margin-left: auto;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.trash-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cart-footer {
+    margin-top: 40px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background-image: linear-gradient(to right, #BB40FF, #8E44AD);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(187, 64, 255, 0.4);
+}

@@ -1,0 +1,152 @@
+.auth-container {
+    background-color: #0f0518;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px; /* Importante para telas pequenas */
+}
+
+.auth-card {
+    background: linear-gradient(180deg, #330066 0%, #1a0b2e 100%);
+    width: 100%;
+    max-width: 350px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.exit-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.auth-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.tnx {
+    color: white;
+    font-weight: 800;
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+.games {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Abas */
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #5a2d85;
+    padding-bottom: 5px;
+}
+
+.tab {
+    color: #ccc;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.tab.active {
+    color: white;
+    border-bottom: 3px solid #d633ff;
+    margin-bottom: -8px;
+}
+
+/* Inputs */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Espaço um pouco menor para caber tudo */
+}
+
+.auth-input {
+    background: transparent;
+    border: 1px solid #7D4C9A;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    cursor: pointer;
+    filter: grayscale(100%);
+}
+
+.forgot-pass {
+    text-align: left;
+    color: #ccc;
+    font-size: 12px;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+/* Checkbox e Termos */
+.terms-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.custom-checkbox {
+    accent-color: #d633ff; /* Cor roxa no checkbox */
+    margin-top: 3px;
+}
+
+.terms-wrapper label {
+    font-size: 11px;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+.auth-btn {
+    background-color: #8E44AD;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 5px;
+}
+
+.auth-btn:hover {
+    background-color: #a055c1;
+}
