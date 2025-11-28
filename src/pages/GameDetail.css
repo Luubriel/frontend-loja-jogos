@@ -1,0 +1,148 @@
+body {
+margin: 0;
+background: radial-gradient(circle at 50% 20%, #6d1aff 0%, #28104e 60%, #14052a 100%);
+color: white;
+font-family: "Inter", sans-serif;
+}
+
+/* Layout geral */
+.game-detail-page {
+width: 100%;
+padding: 60px 40px;
+}
+
+.game-detail-container {
+max-width: 1300px;
+margin: auto;
+display: grid;
+grid-template-columns: 1fr 0.8fr;
+gap: 50px;
+}
+
+/* Coluna esquerda */
+.left-panel {
+display: flex;
+flex-direction: column;
+gap: 30px;
+}
+
+.main-image-box img {
+width: 100%;
+border-radius: 15px;
+object-fit: cover;
+box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* Specs */
+.specs {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 25px;
+}
+
+.specs strong {
+font-size: 13px;
+opacity: 0.6;
+text-transform: uppercase;
+}
+
+.specs p {
+margin-top: 4px;
+}
+
+/* Sobre */
+.sobre {
+margin-top: 20px;
+}
+
+.sobre strong {
+font-size: 15px;
+opacity: 0.7;
+}
+
+.sobre p {
+margin-top: 10px;
+line-height: 1.6;
+}
+
+/* Coluna direita */
+.right-panel h1 {
+font-size: 40px;
+margin-bottom: 15px;
+}
+
+.section-label {
+margin-top: 25px;
+margin-bottom: 10px;
+font-size: 12px;
+opacity: 0.6;
+}
+
+/* Botões plataforma / formato */
+.platform-buttons,
+.format-buttons {
+display: flex;
+gap: 10px;
+}
+
+.platform-buttons button,
+.format-buttons button {
+padding: 8px 15px;
+border: none;
+border-radius: 6px;
+background: #2d145c;
+color: #c8b8ff;
+font-size: 14px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+button.active {
+background: #7b4dff;
+color: white;
+box-shadow: 0 0 10px #7b4dff;
+}
+
+/* Quantidade */
+.quantity-box {
+display: flex;
+align-items: center;
+gap: 20px;
+font-size: 20px;
+}
+
+.quantity-box button {
+width: 35px;
+height: 35px;
+border-radius: 40%;
+border: none;
+background: #472285;
+color: white;
+font-size: 22px;
+cursor: pointer;
+}
+
+/* Preço */
+.price-box {
+margin-top: 20px;
+background: #472285;
+padding: 15px;
+border-radius: 10px;
+font-size: 26px;
+width: fit-content;
+}
+
+/* Info */
+.info-box {
+margin-top: 30px;
+opacity: 0.9;
+line-height: 1.4;
+}
+
+/* Ícones */
+.share-icons {
+display: flex;
+gap: 20px;
+margin-top: 10px;
+font-size: 22px;
+}
