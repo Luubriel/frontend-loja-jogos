@@ -1,16 +1,11 @@
-export const formatPrice = (price) => {
-  if (!price) return 'R$ 0,00';
+export const formatPrice = (value) => {
+  if (!value) return 'R$ 0,00';
 
-  const numericPrice = parseFloat(
-    String(price).replace(',', '.')
-  );
+  const onlyNumbers = value.replace(/\D/g, "");
+  const numericValue = Number(onlyNumbers) / 100;
 
-  if (isNaN(numericPrice)) {
-    return 'R$ 0,00';
-  }
-
-  return numericPrice.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
+  return numericValue.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
   });
 };

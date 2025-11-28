@@ -14,40 +14,89 @@ function GameForm() {
     url_imagem_capa: ''
   });
 
-  // Carregar dados do produto ao editar
+  // 🔥 Função para formatar preço com R$
+  const formatarPreco = (valor) => {
+    if (!valor) return 'R$ 0,00';
+
+    // Remove tudo que não for número
+    let apenasNumeros = valor.replace(/\D/g, '');
+
+    // Converte centavos
+    let numero = parseFloat(apenasNumeros) / 100;
+
+    if (isNaN(numero)) return 'R$ 0,00';
+
+    return (
+      'R$ ' +
+      numero.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    );
+  };
+
+  // 🔥 Carrega os dados ao editar e aplica máscara
   useEffect(() => {
     if (id) {
       api.getProduto(id)
         .then((data) => {
+          let precoFormatado = formatarPreco(String(data.preco).replace('.', ''));
           setFormData({
             nome: data.nome,
-            preco: data.preco,
             descricao: data.descricao,
-            url_imagem_capa: data.url_imagem_capa
+            url_imagem_capa: data.url_imagem_capa,
+            preco: precoFormatado
           });
         })
         .catch(() => alert("Erro ao carregar jogo."));
     }
   }, [id]);
 
+  // 🔥 Atualiza os campos
   const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    // Formatar preço com R$
+    if (name === "preco") {
+      setFormData({
+        ...formData,
+        preco: formatarPreco(value)
+      });
+      return;
+    }
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
   };
 
+  // 🔥 Envia para o backend no formato correto
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Remove máscara para enviar número limpo
+    const precoNumero = parseFloat(
+      formData.preco
+        .replace('R$', '')
+        .replace(/\s/g, '')
+        .replace('.', '')
+        .replace(',', '.')
+    );
+
+    const dadosCorrigidos = {
+      ...formData,
+      preco: precoNumero.toString()
+    };
+
     try {
       if (id) {
-        await api.updateProduto(id, formData);
+        await api.updateProduto(id, dadosCorrigidos);
       } else {
-        await api.createProduto(formData);
+        await api.createProduto(dadosCorrigidos);
       }
 
-      navigate('/admin'); // ← VOLTA PARA A LISTA CORRETA
+      navigate('/admin');
     } catch (error) {
       console.error(error);
       alert("Erro ao salvar o jogo.");
@@ -81,12 +130,11 @@ function GameForm() {
         <div className="form-group">
           <label>Preço</label>
           <input
-            type="number"
+            type="text"
             name="preco"
             value={formData.preco}
             onChange={handleChange}
             className="form-input"
-            step="0.01"
             required
           />
         </div>
